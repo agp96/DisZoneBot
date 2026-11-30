@@ -1,7 +1,5 @@
 ﻿__pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 .Python
 env/
 venv/
@@ -9,11 +7,14 @@ venv/
 env.bak/
 venv.bak/
 .env
+.pytest_cache/
+.ruff_cache/
 
-# Base de datos
+# Base de datos y datos persistentes
 plazas.db
-
-# Cache de bot
+plazas.db-shm
+plazas.db-wal
+data/
 bot_data
 
 # Datos locales de ciudades y datasets

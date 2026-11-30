@@ -1,22 +1,21 @@
 ﻿FROM python:3.11-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DATA_DIR=/app/data
+
 WORKDIR /app
 
-# Instalar dependencias del sistema necesarias para compilar librerías C/C++ y herramientas espaciales
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libproj-dev \
-    proj-data \
-    proj-bin \
-    && rm -rf /var/lib/apt/lists/*
+RUN groupadd --system appuser \
+    && useradd --system --gid appuser --create-home appuser \
+    && mkdir -p /app/data \
+    && chown -R appuser:appuser /app
 
 COPY requirements.txt .
-# --no-cache-dir ahorra espacio en la imagen
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiamos el resto del código
-COPY . .
+COPY --chown=appuser:appuser . .
 
-# Comando de ejecución principal
+USER appuser
+
 CMD ["python", "main.py"]
-

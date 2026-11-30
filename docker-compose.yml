@@ -1,6 +1,4 @@
-﻿version: "3.8"
-
-services:
+﻿services:
   bot:
     build: .
     container_name: diszone_bot
@@ -9,7 +7,6 @@ services:
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
       - ADMIN_ID=${ADMIN_ID}
       - WHEELMAP_TOKEN=${WHEELMAP_TOKEN}
+      - DATA_DIR=/app/data
     volumes:
-      - ./bot_data:/app/bot_data
-      - ./plazas.db:/app/plazas.db
-
+      - ./data:/app/data
